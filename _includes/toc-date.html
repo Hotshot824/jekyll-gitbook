@@ -36,6 +36,14 @@
                 </a>
             </li>
 
+            {% if page.url == "/tags/" %}
+            <li class="chapter active" data-level="1.1" data-path="{{ '/tags/' | relative_url }}">
+            {% else %}
+            <li class="chapter" data-level="1.1" data-path="{{ '/tags/' | relative_url }}">
+            {% endif %}
+                <a href="{{ '/tags/' | relative_url }}" onclick="pageScrollToTop(this)">Tags</a>
+            </li>
+
             <li class="divider"></li>
 
             {% for collection in site.collections %}
@@ -48,6 +56,7 @@
                     {% endif %}
 
                     {% for post in reversed_posts %}
+                        {% if post.url == "/tags/" %}{% continue %}{% endif %}
                         {% if page.url == post.url %}
                         <li class="chapter active" data-level="1.2" data-path="{{site.baseurl}}{{post.url}}">
                         {% else %}

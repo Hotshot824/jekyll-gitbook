@@ -36,18 +36,25 @@
         </div>
         <div class="normal">
             <section class="normal">
-                {% if page.tags %}
+                {% if page.tags and page.track_views != false %}
                 <i class="fa fa-eye"></i>
                 <span id="page-hit-tracker"></span>, 
-                <i class="fa fa-archive"></i>
+                <span class="post-tags">
                 {% for tag in page.tags %}
-                {{ tag }}{% unless forloop.last %},{% endunless %}
+                    {% assign tag_name = tag | strip %}
+                    {% unless tag_name == empty or tag_name == '&#x20;' %}
+                    {% assign tag_fragment = tag_name | url_encode | replace: '+', '%20' %}
+                    <a class="tag-link" href="{{ '/tags/' | relative_url }}#{{ tag_fragment }}">{{ tag_name | escape }}</a>
+                    {% endunless %}
                 {% endfor %}
+                </span>
                 {% endif %}
             </section>
         </div>
     </div>
+{% if page.track_views != false %}
 <script async src="https://www2.cs.ccu.edu.tw/~xbs112m/tracker.php"></script>
+{% endif %}
 </div>
 
 <!-- introduce mathjax support -->
