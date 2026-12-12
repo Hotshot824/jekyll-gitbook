@@ -36,9 +36,7 @@
         </div>
         <div class="normal">
             <section class="normal">
-                {% if page.tags and page.track_views != false %}
-                <i class="fa fa-eye"></i>
-                <span id="page-hit-tracker"></span>, 
+                {% if page.tags %}
                 <span class="post-tags">
                 {% for tag in page.tags %}
                     {% assign tag_name = tag | strip %}
@@ -52,9 +50,6 @@
             </section>
         </div>
     </div>
-{% if page.track_views != false %}
-<script async src="https://www2.cs.ccu.edu.tw/~xbs112m/tracker.php"></script>
-{% endif %}
 </div>
 
 <!-- introduce mathjax support -->
